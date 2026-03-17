@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You 💕</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+/* CENTER TEXT */
+h1{
+color:white;
+font-size:4rem;
+text-shadow:0 0 20px pink;
+}
+
+/* FLOAT TEXT */
+.message{
+position:absolute;
+color:white;
+font-size:1.5rem;
+animation:rise 6s linear forwards;
+}
+
+@keyframes rise{
+0%{transform:translateY(100px);opacity:0;}
+20%{opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* BUTTON */
+button{
+padding:15px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d6d;
+color:white;
+font-size:1.2rem;
+cursor:pointer;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>I Love Youuu 💕<br>Lakshita Sharma</h1>
+<button onclick="start()">Start Love 💖</button>
+
+<audio id="music" loop>
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/ILoveYou.wav">
+</audio>
+
+<script>
+
+let started=false;
+
+function start(){
+if(started) return;
+started=true;
+
+/* PLAY MUSIC */
+let music=document.getElementById("music");
+music.play();
+
+/* ONE BY ONE 200 TIMES */
+for(let i=0;i<200;i++){
+setTimeout(()=>{
+let msg=document.createElement("div");
+msg.className="message";
+msg.innerText="I loveee youuu soo muchh Lakshita Sharma 💕";
+
+msg.style.left=Math.random()*90+"%";
+
+document.body.appendChild(msg);
+
+setTimeout(()=>msg.remove(),6000);
+
+}, i*200); // VERY CLEAR ONE BY ONE
+}
+}
+
+</script>
+
+</body>
+</html>
